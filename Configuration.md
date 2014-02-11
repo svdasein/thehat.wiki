@@ -11,7 +11,8 @@ Here's the procedure for now:
   - prettyprint
 
 ### Optional    
- - graphviz (but highly recommended)
+ - graphviz (highly recommended)
+ - a VCS client e.g. git, svn, cvs (NOTE: not working yet)
 
 ### Install and run
 - git clone https://github.com/svdasein/thehat.git
