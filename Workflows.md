@@ -1,7 +1,7 @@
 ## Format
 TheHat workflows are defined in YAML style files. These take the general form:
 
-```
+```yaml
 ---
 - step: stepOneName
   description: Description of step one
