@@ -50,7 +50,9 @@ If you add a note parameter to a step, it'll appear as a tooltip when you hover 
 #### gates
 The gates parameter is the means by which you describe those tasks which the current task requires to have been completed before the current task can begin. The gates parameter takes this form:
 
-```gates=<stepname1>[,<stepname2>[,<stepnameN>]]```
+```
+gates=<stepname1>[,<stepname2>[,<stepnameN>]]
+```
 
 See the "making toast" workflow at the top of this page for an example of how to the gates parameter is used.
 
