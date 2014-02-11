@@ -25,10 +25,10 @@ end
 
 So - here's the API:
 
--   processCommand(aString): parses a line of text, acts on it - output accrues in messages
--   ticToc(forceNoise?): does a pass through the workflow for clock-owner events and processes them as appropriate. If you pass true to it, it'll output a message each time it's called regardless of whether or not something interesting actually happened.
--   messages: returns the aggregate of messages from program logic since the last time clearMessages was called
--   clearMessages: clears all the accrued messages
+-   __processCommand(aString)__: parses a line of text, acts on it - output accrues in messages
+-   __ticToc(forceNoise?)__: does a pass through the workflow for clock-owner events and processes them as appropriate. If you pass true to it, it'll output a message each time it's called regardless of whether or not something interesting actually happened.
+-   __messages__: returns the aggregate of messages from program logic since the last time clearMessages was called
+-   __clearMessages__: clears all the accrued messages
 
 If you're going to do a clock thread, use a mutex.
 
