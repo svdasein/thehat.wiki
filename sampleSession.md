@@ -1,3 +1,5 @@
+### Sample session
+
 Here's an example of what an IRC session looks like from end-to-end:
 
 console:
