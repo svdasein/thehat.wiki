@@ -59,7 +59,9 @@ See the "making toast" workflow at the top of this page for an example of how to
 #### group
 The group parameter allows you to assign assign tags to steps such that they form a logical group. With logical groupings you can use the ```gimmegroup``` and ```givegroupto``` commands to do mass task assignments. These are extremely convenient.
 
-```group=<group1>[,<group2>[,<groupN>]]```
+```
+group=<group1>[,<group2>[,<groupN>]]
+```
 
 #### owner
 The owner parameter allows you to pre-assign ownership of a task at workflow load time. If you do not specify an owner for a step, the engine will prompt for one in IRC when the appropriate time comes. If you do wish to pre-assign, you can choose to assign the step to one of two types of entities:
@@ -72,7 +74,9 @@ The owner parameter allows you to pre-assign ownership of a task at workflow loa
 
 Bot clock owners have a special form:
 
-```clock-<type>:<monthnum>/<datenum>/<yearnum>@<hours24>:<minutes>:<seconds>```
+```
+clock-<type>:<monthnum>/<datenum>/<yearnum>@<hours24>:<minutes>:<seconds>
+```
 
 for example: ```owner=clock-alarm:<10/01/2007@10>:00:00```
 
