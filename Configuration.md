@@ -65,7 +65,6 @@ wfengine: {
 ```yaml
 vcs: {  
 class: 'VCSClassName', [ other parameters specific to the class specified ]
-
 }
 
 ```
@@ -75,7 +74,6 @@ class: 'VCSClassName', [ other parameters specific to the class specified ]
 ```yaml
 vcs: {  
 class: 'Subversion', root: '<file:///home/someuser/svn>'
-
 }
 
 ```
