@@ -1,21 +1,27 @@
-
 ## Installation
 
 Here's the procedure for now:
 
-- Install ruby 1.9  
--- Fedora: "yum install -y ruby"
--- \*buntu: "apt-get install -y ruby"
+### Prerequisites:
+ - ruby 1.9
+ - gem
+  - xmpp3r
+  - cinch
+  - xml-simple
+  - prettyprint
+- Optional    
+ - graphviz (highly recommended)
+
+### Install and run
 - git clone https://github.com/svdasein/thehat.git
 - cd thehat/src
-- Run ```./thehat-installer```
-- Once the installer is done doing it's thing you can run the stand-alone (single user tty) version by running ```./thehat-tty example.yaml```
+- Run the stand-alone (single user tty) frontend: ```./thehat-tty example.yaml```
 
-## Configuration
+### Configuration
 
 In order to run any instance of TheHat, you will need to construct a small [YAML](http://www.yaml.org/spec/1.2/spec.html) configuration file.
 
-Once you've created a configuration file, pass it as the first parameter to the frontend command you're running, e.g. ```./thehat-irc myconfig.yaml```. Note that all frontend commands accept an optional second parameter that is the name of a workflow that the engine should load immediately.
+Once you've created a configuration file, pass it as the first parameter to the frontend command you're running, e.g. ```./thehat-irc myconfig.yaml```. Note that all frontend commands to date accept an optional second parameter that is the name of a workflow that the engine should load immediately.
 
 - Basic (tty only) configuration looks like this:
 
