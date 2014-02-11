@@ -95,7 +95,9 @@ Note that you can use the ```giveto``` command to give ownership to a clock type
 ### Email Notification
 TheHat's email notification capabilities let you endow workflows with the ability to remind people and groups of workflow activities. They're very useful for announcing planned events and "mode changes" in team operation. Both parameters will accept a comma-delimited list of email addresses, so you can construct "mailing lists" for any particular workflow event. Both parameters take the form:
 
-```notifyAtX=<email1>[,<email2>[,<emailN>]]```
+```
+notifyAtX=<email1>[,<email2>[,<emailN>]]
+```
 
 The emails that TheHat generates make an effort to describe the situation surrounding the sending of the message. If the event that's sending the message is owned by a clock event, the message will contain some explanation of the nature of the event and its likely implication for the recipient(s). The email will at minimum state whether the step has started or finished, and will provide the contents of the description field and url parameters (if they're defined).
 
@@ -109,7 +111,9 @@ Be aware that the workflow engine does not attempt to fork a child and poll for 
 
 The command execution parameters take the form:
 
-```xxxCommand=<unix command>```
+```
+xxxCommand=<unix command>
+```
 
 Note that you can attach commands to steps that are owned by bots or humans - it doesn't matter. The commands will fire off when step state changes regardless of what mechanism caused the change.
 
