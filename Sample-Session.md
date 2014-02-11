@@ -1,4 +1,4 @@
-Here's an example of what an IRC session looks like from end-to-end:
+Here's an example of what a TheHat session looks like from end-to-end (in this case using the IRC frontend):
 
 console:
 ```
@@ -23,7 +23,7 @@ irc:
 (05/06/2008 11:31:00 PM) flow: No flow loaded or defined
 ```
 
-At this point TheHat is just waiting for commands.
+At this point TheHat is waiting for commands in the IRC channel.  We'll ask it to list the workflows it knows about:
 
 irc: 
 ```
@@ -34,7 +34,7 @@ irc:
 (05/06/2008 11:41:31 PM) flow: data/workflows/test                                1327 Tue May  6 00:46:59 2008
 ```
 
-I want to load the toast workflow.
+We'll load the toast workflow:
 
 irc:
 ```
@@ -46,13 +46,12 @@ irc:
 (05/06/2008 11:43:36 PM) flow: UNASSIGNED     pending   0        openbread            Open bread bag                
 (05/06/2008 11:43:37 PM) flow: UNASSIGNED     pending   0        gettoaster           Get toaster out of storage
 ```
-Note that I specified the full path to the file; TheHat considers the path to be a part of the name of the workflow, and uses that when storing flow state to differentiate between flows with the same basename.
 
 This flow definition doesn't have any pre-declared ownership, so all of the steps are unowned. Here's what the graph looks like at this point:
 
 ![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-1.png)
 
-I will claim all the steps in the workflow for myself, as I'm pretty sure I'm capable of making toast.
+We will claim all the steps in the workflow for ourself:
 
 irc:
 ```
@@ -71,7 +70,7 @@ irc:
 (05/06/2008 11:49:00 PM) flow: dparker        pending   0        openbread            Open bread bag                
 (05/06/2008 11:49:02 PM) flow: dparker        pending   0        gettoaster           Get toaster out of storage
 ```
-And you can see that the graph reflects this:
+The graph shows the new state of affairs:
 
 ![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-2.png)
 
@@ -101,7 +100,7 @@ console:
 ```
 In the console session, @@ = from the clock thread, ++ = user input, and == = from the main thread.
 
-I'll now perform a few steps...
+Let's now perform a few steps...
 
 irc:
 ```
@@ -135,11 +134,11 @@ irc:
 (05/06/2008 11:57:34 PM) flow: dparker        pending   0        selectslice          Remove slice of bread from bag
 (05/06/2008 11:57:36 PM) flow: dparker        pending   0        preptoaster          Plug toaster into wall socket 
 ```
-and of course the graph reflects this:
+the graph now:
 
 ![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-3.png)
 
-Now I'm going to try to get ahead of myself and try to toast the bread now.
+Now we're going to try to get ahead of ourself by attempting to toast the bread early:
 
 irc:
 ```
@@ -154,7 +153,7 @@ irc:
 ```
 (For the record, you'll get a similar response if you try to do someone else's step for them without first properly changing step ownership).
 
-Ok - so - I'm lazy and I don't want to do the next several steps by myself. I think I'll give a few of these to a clock owner that'll just fire them off right away.
+We can give steps to "clock" based owners.  Clock based owners are good for adding strategic pauses in a workflow (not very useful wrt making toast).  In this case we're going to set the clocks to all go off immediately so the workflow will just proceed on its own:
 
 irc:
 ```
@@ -170,7 +169,7 @@ irc:
 (05/07/2008 12:04:42 AM) flow: CLOCK(alarm)   pending   0        selectslice          Remove slice of bread from bag
 (05/07/2008 12:04:44 AM) flow: CLOCK(alarm)   pending   0        preptoaster          Plug toaster into wall socket
 ```
-Fun, but if I sit there now and wait, I'll notice that nothing is happening - what gives?
+Notice that nothing is happening.  That's because...
 
 irc:
 ```
@@ -178,7 +177,7 @@ irc:
 (05/07/2008 12:05:47 AM) flow: Clock processing is currently false
 (05/07/2008 12:05:48 AM) flow: To change, mode must be one of true,on,false, or off'
 ```
-Both clock and notification processing are always deactivated when you load or restore a flow. This is to avoid embarassing spamming incidents.
+Both clock and notification processing are always deactivated when you load or restore a flow. This is to avoid spamming incidents.
 
 irc:
 ```
@@ -201,7 +200,7 @@ irc:
 (05/07/2008 12:07:34 AM) flow: OWNER          STATE     DUR(MIN) NAME                 DESCRIPTION                   
 (05/07/2008 12:07:36 AM) flow: dparker        pending   0        toastbread           Activate toaster
 ```
-Weeeee doggies that was fun. I'll start toasting so you can see what a task in-progress looks like in the graph.
+We'll start toasting so we can see what a task in-progress looks like in the graph:
 
 irc:
 ```
@@ -212,10 +211,9 @@ irc:
 (05/07/2008 12:09:12 AM) flow: OWNER          STATE     DUR(MIN) NAME                 DESCRIPTION                   
 (05/07/2008 12:09:12 AM) flow: dparker        in prog   0        toastbread           Activate toaster
 ```
-
 ![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-4.png)
 
-Ok - I'm going to just finish this workflow now so you can see what the end looks like.
+Finally, we'll finish this workflow to show what a completed workflow looks like:
 
 irc:
 ```
