@@ -14,12 +14,23 @@ TheHat is easily configured to allow you to watch your workflow progress, via a 
 
 TheHat workflows are defined in a YAML style file such as:
 
+`
+- step: adjusttoasting
+  description: Adjust toaster to desired toasting level
+  owner: 
+  startCommand: 
+  notifyAtStart: []
+  finishCommand: 
+  notifyAtFinish: []
+  url: 
+  note: 
+  group:
+  - hardware
+  gates:
+  - gettoaster
 
-`- step: adjusttoasting
- description: 'Adjust toaster to desired toasting level'
- group: - hardware gates: - gettoaster - step: insertslice description: 'Place bread in toaster' group: - food gates: - gettoaster - selectslice - step: selectslice description: 'Remove slice of bread from bag' group: - food gates: - openbread - step: removetoast description: 'Remove toast from toaster' group: - food gates: - toastbread - step: preptoaster description: 'Plug toaster into wall socket' group: - hardware gates: - gettoaster - step: openbread description: 'Open bread bag' group: - food - step: gettoaster description: 'Get toaster out of storage' group: - hardware - step: toastbread description: 'Activate toaster' group: - food - hardware gates: - insertslice - adjusttoasting - preptoaster`
+`
 
-!TheHat can coordinate complex cross-site multi-party workflows. Steps can be defined that execute automatically, semi-automatically, or manually, and can utilize a number of clock-based time gate mechanisms as well (!TheHat can do "active calendars").
 
 TheHat has modular source control interface modules that enable you to store your workflows in your source control system.
 
