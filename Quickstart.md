@@ -20,6 +20,6 @@ In the IRC channel, you interact with the bot by saying "botnic command [\<optio
 -   When a step that you own comes up, it'll say so in IRC. To indicate that you've started the step, say 'botnic start \<stepname\>'
 -   When you want to say you've finished the step, say 'botnic finish \<stepname\>'
 
-Check out this [wiki:sampleSession sample session] for a detailed walkthrough of a simple workflow.
+Check out this [sample session](Sample-Session) for a detailed walkthrough of a simple workflow.
 
 Following this procedure, your workflow will proceed 'til the last of its steps are performed - at the end of the workflow, the bot will announce workflow completion.
