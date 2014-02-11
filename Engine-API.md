@@ -5,7 +5,7 @@ The following is a sketch of what it takes to write a frontend with an asynchron
 ```ruby
 workflow = Workflow.new('/path/to/config.yaml')
 mutex = Mutex.new
-connection = WhateverYou'reConnectingTo.new
+connection = WhateverYoureConnectingTo.new
 Thread.new { # Clock thread
 	while true
 		mutex.synchronize do
