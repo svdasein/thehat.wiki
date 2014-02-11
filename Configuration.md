@@ -19,7 +19,7 @@ Once you've created a configuration file, pass it as the first parameter to the 
 
 - Basic (tty only) configuration looks like this:
 
-```
+```yaml
 wfengine: {
  datadir: flows,
  webdir: www,
