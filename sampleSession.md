@@ -1,5 +1,3 @@
-[[TOC(history,configuration,quickstart,graphlegend,commands,workflows,api)]] = Example IRC Session =
-
 Here's an example of what an IRC session looks like from end-to-end:
 
 console:
@@ -52,7 +50,7 @@ Note that I specified the full path to the file; !TheHat considers the path to b
 
 This flow definition doesn't have any pre-declared ownership, so all of the steps are unowned. Here's what the graph looks like at this point:
 
-[[Image(toast-digraph-example-1.png)]]
+![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-1.png)
 
 I will claim all the steps in the workflow for myself, as I'm pretty sure I'm capable of making toast.
 
@@ -75,7 +73,7 @@ irc:
 ```
 And you can see that the graph reflects this:
 
-[[Image(toast-digraph-example-2.png)]]
+![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-2.png)
 
 Incidentally, you will notice that everything that's happening in the IRC channel is showing up in the terminal session in which you started the bot:
 
@@ -139,7 +137,7 @@ irc:
 ```
 and of course the graph reflects this:
 
-[[Image(toast-digraph-example-3.png)]]
+![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-3.png)
 
 Now I'm going to try to get ahead of myself and try to toast the bread now.
 
@@ -215,7 +213,7 @@ irc:
 (05/07/2008 12:09:12 AM) flow: dparker        in prog   0        toastbread           Activate toaster
 ```
 
-[[Image(toast-digraph-example-4.png)]]
+![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-4.png)
 
 Ok - I'm going to just finish this workflow now so you can see what the end looks like.
 
@@ -243,7 +241,7 @@ irc:
 ```
 And the graph is all green:
 
-[[Image(toast-digraph-example-5.png)]]
+![Example of workflow in progress](https://raw.github.com/svdasein/thehat/master/graphics/toast-digraph-example-5.png)
 
 console:
 ```
