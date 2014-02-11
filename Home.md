@@ -1,3 +1,5 @@
+# TheHat: a team coordination system
+
 TheHat is a set of tools that can help you get past the fact that getting a bunch of people to successfully complete a complex endeavour is uncomfortably similar to herding cats.  TheHat is an open source interactive workflow guidance system - it helps you coordinate your team's efforts. Take a look at a [sample session](sampleSession) to get a sense of what it does.
 
 TheHat consists of a very easy to use workflow engine library plus a few "front ends" that allow you to use the engine in group communication contexts such as IRC channels and XMPP (Jabber) multi-user chat rooms. In operation, TheHat drives a conversation between workflow particpants and itself, prompting workflow activities.
