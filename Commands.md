@@ -3,7 +3,10 @@ TheHat commands can be grouped into roughly five categories: Initialization, Wor
 Once TheHat is enabled in a channel, a user by a name of your choosing will act as the agent through which all TheHat interaction occurs. Thus, all commands take the general form ```botnic <command> <command parameters>```.
 
 ## Initialization
-Initialization commands deal with loading workflow definitions and state into the workflow engine. === ls === ```botnic ls``` - this command lists the contents of the engine's current workflow directory. You can load any .flow files you see in this listing.
+Initialization commands deal with loading workflow definitions and state into the workflow engine. 
+
+### ls
+```botnic ls``` - this command lists the contents of the engine's current workflow directory. You can load any .flow files you see in this listing.
 
 ### load
 ```botnic load <flow name>``` - this command presumes that a workflow file is sitting in the workflow directory on the bot server from a previous load from svn or from a previous save from the engine itself. When a flow is loaded from disk, all existing state is wiped from memory and replaced by whatever state is represented in the flow file. Note that you need to specify the path to the file as well, and you should omit the .flow extension.
@@ -11,7 +14,9 @@ Initialization commands deal with loading workflow definitions and state into th
 ### reload
 ```botnic reload``` - The reload command reloads from local (to the bot) disk the flow that's currently running. In the process any current state is wiped in memory and on disk as well.
 ### restore
-```botnic restore <flowname>``` - The restore command allows you to continue where you left off in case of an IRC outage or power outage on the bot server or similar. For this to work you *must absolutely not* have issued either the load or reload commands; if you do so you'll wipe the saved state on disk. === unload === ```botnic unload``` - The unload command removes the current flow and its state from memory. Think "clear all".
+```botnic restore <flowname>``` - The restore command allows you to continue where you left off in case of an IRC outage or power outage on the bot server or similar. For this to work you *must absolutely not* have issued either the load or reload commands; if you do so you'll wipe the saved state on disk. 
+### unload
+```botnic unload``` - The unload command removes the current flow and its state from memory. Think "clear all".
 
 ## Workflow Interaction
 The workflow interaction commands affect workflow progression, and are the ones most commonly used by non workflow developers.
@@ -27,36 +32,34 @@ Step ownership commands provide a means by which humans can assign and assume ow
 #### gimmegroup
 ```botnic gimmegroup <groupname1>[,<groupname2>[,<groupnameN>]]``` - this command assigns ownership of all the tasks tagged as belonging to all the groups listed to the person who issued the command. Anyone can claim any group at any time.
 #### givegroupto
-```botnic givegroupto <groupname1>[,<groupname2>[,<groupnameN]] <entity>``` - this command allows the user to assign ownership of one or more groups of tasks to a person or clock entity. See examples below for clock usage. No permissions are required, etc.
+```botnic givegroupto <groupname1>[,<groupname2>[,<groupnameN]] <entity>``` - this command allows the user to assign ownership of one or more groups of tasks to a person or clock entity. See examples below for clock usage. 
 
 ### Forward Operation
 #### start
 ```botnic start <stepname> [<stepname>...]``` - By issuing this command you indicate to the workflow engine (and your co-workers) that you have begun work on the named step. You can only issue this command for a step if two things are true:
 
--   You must be the current owner of the step
--   The step must be un-gated by any steps that preceed it in the workflow.
+- You must be the current owner of the step
+- The step must be un-gated by any steps that precede it in the workflow.
 
 If one or the other of the above conditions is not true, you'll receive a warning from the workflow engine as your command is rejected.
 
-Note that it is possible to skip this command and proceed immediately to the ```finish``` command. This flexibility exists for those cases where you're running through a worlflow yourself, you trust yourself, and timing metrics aren't important to anyone. BUT: if you do choose to forgo the ```start``` command, be aware that it is somewhat at your peril:
+Note that it is possible to skip this command and proceed immediately to the ```finish``` command. This flexibility exists for those cases where you're running through a workflow yourself, you trust yourself, and timing metrics aren't important to anyone. BUT: if you do choose to forgo the ```start``` command, be aware that it is somewhat at your peril:
 
 -   Without issuing the ```start``` command, you risk missing the fact that you really *should not* be starting your step yet!
--   You'll be depriving your co-workers of some sense of what's going on, which is usually pretty important when you're working with people that aren't sitting right next to you.
--   You'll bypass the collection of workflow timing metrics which are very useful for planning purposes.
-
-In other words: it's more or less *always* a good idea to issue the start command before you begin work on a step. Please do it.
+-   You'll be depriving your co-workers of some sense of what's going on, which can be important when you're working with people that aren't sitting right next to you.
+-   You'll bypass the collection of workflow timing metrics which are useful for planning, postmortem, etc.
 
 #### finish
-```botnic finish <stepname> [<stepname>...]``` - This command is the means by which you indicate to the workflow engine (and your co-workers) that you've completed work on your step. You *must* issue this command for the workflow to proceed! You can only issue this command if you are the owner of the step and the step is not gated by other steps. Note that if you actually *do* finish work on a step that hasn't actually been ungated yet, you might find yourself in really big trouble w/ your co-workers. Use the ```start``` command!.
+```botnic finish <stepname> [<stepname>...]``` - This command is the means by which you indicate to the workflow engine and your co-workers that you've completed work on your step. You *must* issue this command for the workflow to proceed! You can only issue this command if you are the owner of the step and the step is not gated by other steps. Note that if you actually *do* finish work on a step that hasn't actually been ungated yet, you might find yourself in really big trouble w/ your co-workers. It's a good idea to always use the ```start``` command.
 
 ### Reverse Operation
 Reverse operation (or "reversion mode") is a *very highly problematic* mode that the engine supports only because adding the code to support it was so painful that the author doesn't have the heart to remove it. Reversion mode provides a mechanism by which the workflow can be directly reversed from a point of failure.
 
 In a nutshell: if, while performing a workflow, a step fails in such a way that the workflow cannot continue, you can inform the workflow engine about the failure, and it'll immediately notify everyone of the failure, and then *reverse execute* the workflow from its current state.
 
-The reason this is problematic is that in the real world it is nearly never the case that simply going backwards and un-doing things will actually cause a successful reversion of a sequence of tasks. If you want to attempt to rely on this logic, please take some time to practice failure scenarios with the engine first. You'll probably find that direct reversion doesn't really work. And really - the best approach is to have such great QA that you never have a chance of failing anyway :)
+The reason this is problematic is that _in the real world it is nearly never the case that simply going backwards and un-doing things will actually cause a successful reversion of a sequence of tasks_. If you want to attempt to rely on this logic, take some time to practice failure scenarios with the engine first. You'll probably find that direct reversion doesn't really work. And really - the best approach is to have such great QA that you never have a chance of failing anyway :)
 
-Again, however, the mechanism is there, and it may prove useful to some, so...
+The mechanism is there and may prove useful to some, so:
 
 #### fail
 ```fail <stepname>``` - You can issue this command if you are the owner of the step in question, and if the step is not gated by any previous steps. When you issue it, alarms will sound, and everyone who's currently working on a step will immediately be told to stop. Once this command is issued, your world changes. You no longer "start" and "finish" commands; henceforth you're "reverting" steps 'til they're "reverted"...:
@@ -68,10 +71,10 @@ Again, however, the mechanism is there, and it may prove useful to some, so...
 * You are the owner of the step in question
 * The step is not gated from being reverted.
 
-The notion of gate direction is flipped on its head when reversion mode kicks in, so the things you'll be gated on while reverting will be those things that were gating on *your step* when the flow was moving forward. Confusing? You betcha. Hope you never have to go there. If you do, though, the engine will guide you so don't worry - just do what it says.
+The notion of gate direction is flipped on its head when reversion mode kicks in, so the things you'll be gated on while reverting will be those things that were gating on *your step* when the flow was moving forward. Confusing? You betcha. Hope you never have to go there.
 
 #### reverted
-```reverted <stepname>``` - Issue this command when you finish reverting a step. The same conditions apply as to when you can issue this command as do those for the ```reverting``` command. Again - hope you never have to use it.
+```reverted <stepname>``` - Issue this command when you finish reverting a step. The same conditions apply as to when you can issue this command as do those for the ```reverting``` command.
 
 ### Flow Editing
 #### new
@@ -80,7 +83,7 @@ The notion of gate direction is flipped on its head when reversion mode kicks in
 #### save
 ```botnic save [<name>]``` - The save command saves the current state of the workflow to the file specified when the workflow as loaded or created. If you specify a name, the flow will be re-named internally to the name you provide, and then saved to that name. You can use this feature to "play around" with flows, e.g. ``` botnic load original botnic save test1 botnic save test2 botnic load test1 ``` The above loads a flow called "orignal", and saves it in its pristine state to two files - test1 and test2, and finally it loads test1 back in. If you just do ```botnic save``` at this point, you'll overwrite test1.
 
-There is a very major caveat with this command you *must* bear in mind however:
+There is a _**very**_ major caveat with this command you *must* bear in mind however:
 
 There is only *one* representation of the state of the flow in the workflow engine's memory at any given time, and it is that state which gets saved. That means these things:
 
@@ -117,25 +120,25 @@ Note that version control support (and really the entire engine) does not attemp
 
 Normal step properties are:
 
--   description = a short description
--   url = a URL to include in a client side map
--   note = tooltip text for the client side map
--   gates = one or more gates, separated by commas (no spaces)
--   group = one or more groups, separated by commas (no spaces)
--   owner = nic that owns the step
--   notifyAtStart = one or more email addresses separated by commas (no spaces) to send an email to when the step starts
--   notifyAtFinish = one or more email addresses separated by commas (no spaces) to send an email to when the step finishes
--   startCommand = shell code to execute when the step starts
--   endCommand = shell code to execute when the step finishes
+- description = a short description
+- url = a URL to include in a client side map
+- note = tooltip text for the client side map
+- gates = one or more gates, separated by commas (no spaces)
+- group = one or more groups, separated by commas (no spaces)
+- owner = nic that owns the step
+- notifyAtStart = one or more email addresses separated by commas (no spaces) to send an email to when the step starts
+- notifyAtFinish = one or more email addresses separated by commas (no spaces) to send an email to when the step finishes
+- startCommand = shell code to execute when the step starts
+- endCommand = shell code to execute when the step finishes
 
 There are six additional pseudo-properties that make it easier to manipulate step gates and groups:
 
--   ```gates``` or ```gate``` - gate is just an alias for normal gate property. If you use this, you will *replace* whatever list of gates the step(s) in question might currently have.
--   ```addgate``` - this property adds whatever gate(s) you've listed (comma separated - just as in the flow definition file) to the list of gates a step(s) already have.
--   ```delgate``` - this property removes whatever gate(s) you've listed (comma separated - just as in the flow definition file) from the list of gates a step(s) already have.
--   ```groups``` or ```group``` - groups is just an alias for the normal group property. If you use this, you will *replace* whatever list of groups the step(s) inquestion might currently have.
--   ```addgroup``` - this property adds whatever groups(s) you've listed (comma separated - just as in the flow definition file) to the list of groups the step(s) already have.
--   ```delgroup``` - this property removes whatever groups(s) you've listed (comma separated - just as in the flow definition file) from the list of groups the step(s) already have.
+- ```gates``` or ```gate``` - gate is just an alias for normal gate property. If you use this, you will *replace* whatever list of gates the step(s) in question might currently have.
+- ```addgate``` - this property adds whatever gate(s) you've listed (comma separated - just as in the flow definition file) to the list of gates a step(s) already have.
+- ```delgate``` - this property removes whatever gate(s) you've listed (comma separated - just as in the flow definition file) from the list of gates a step(s) already have.
+- ```groups``` or ```group``` - groups is just an alias for the normal group property. If you use this, you will *replace* whatever list of groups the step(s) inquestion might currently have.
+- ```addgroup``` - this property adds whatever groups(s) you've listed (comma separated - just as in the flow definition file) to the list of groups the step(s) already have.
+- ```delgroup``` - this property removes whatever groups(s) you've listed (comma separated - just as in the flow definition file) from the list of groups the step(s) already have.
 
 ### Utility == The utility commands deal with esoterica related to workflow engine operation. It's likely you'll only really use the run, stop, status, notifsEnabled, clockEnabled, and dump commands in anything like a regular fashion.
 
