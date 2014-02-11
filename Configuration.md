@@ -9,8 +9,9 @@ Here's the procedure for now:
   - cinch
   - xml-simple
   - prettyprint
-- Optional    
- - graphviz (highly recommended)
+
+### Optional    
+ - graphviz (but highly recommended)
 
 ### Install and run
 - git clone https://github.com/svdasein/thehat.git
