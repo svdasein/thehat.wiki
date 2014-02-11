@@ -6,7 +6,7 @@ TheHat consists of a very easy to use workflow engine library plus a few "front 
 
 TheHat workflows are conceptually simple. They consist of a collection of workflow steps, most of which are "gated" by one or more other steps. Gates are steps that must be successfully concluded before they can be said to have been cleared. Visually, a workflow represented as a directed graph, and looks like this:
 
-![](toast-digraph.png)
+![](https://raw.github.com/svdasein/thehat/master/toast-digraph.png)
 
 
 The above example shows a series of workflow steps that lead to the making of a piece of toast. In order for the final outcome (the toast) to come about, a number of steps must occur in a certain order. The steps are workflow steps, and any step that requires that one or more things have occurred before it before it can itself proceed are gated by those previous steps. In the example above you can see that the slice of toast is being inserted into the toaster now, but that the amount of toasting must first be adjusted before the toasting itself can begin.
