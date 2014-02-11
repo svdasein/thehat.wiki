@@ -1,4 +1,4 @@
-# TheHat: a team coordination system
+### TheHat: a team coordination system
 
 TheHat is a set of tools that can help you get past the fact that getting a bunch of people to successfully complete a complex endeavour is uncomfortably similar to herding cats.  TheHat is an open source interactive workflow guidance system - it helps you coordinate your team's efforts. Take a look at a [sample session](sampleSession) to get a sense of what it does.
 
