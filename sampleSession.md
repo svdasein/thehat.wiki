@@ -23,7 +23,7 @@ irc:
 (05/06/2008 11:31:00 PM) flow: No flow loaded or defined
 ```
 
-At this point !TheHat is just waiting for commands.
+At this point TheHat is just waiting for commands.
 
 irc: 
 ```
@@ -46,7 +46,7 @@ irc:
 (05/06/2008 11:43:36 PM) flow: UNASSIGNED     pending   0        openbread            Open bread bag                
 (05/06/2008 11:43:37 PM) flow: UNASSIGNED     pending   0        gettoaster           Get toaster out of storage
 ```
-Note that I specified the full path to the file; !TheHat considers the path to be a part of the name of the workflow, and uses that when storing flow state to differentiate between flows with the same basename.
+Note that I specified the full path to the file; TheHat considers the path to be a part of the name of the workflow, and uses that when storing flow state to differentiate between flows with the same basename.
 
 This flow definition doesn't have any pre-declared ownership, so all of the steps are unowned. Here's what the graph looks like at this point:
 
