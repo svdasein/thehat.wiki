@@ -1,12 +1,4 @@
-[[TOC(history,configuration,quickstart,graphlegend,commands,workflows,api)]]
-
-'''Welcome to the home of !TheHat!
-
-> -   ''Download it '''[<https://fedorahosted.org/TheHat/browser/releases> here.]'''''
-> -   ''Subversion access: '''svn co <http://svn.fedorahosted.org/svn/TheHat/>'''''
-> -   ''Join the '''[<http://groups.google.com/group/thehat-users/topics> mailing list]''' ([<http://groups.google.com/group/thehat-users/subscribe> subscribe])''
-
-Ever felt that getting a bunch of people to coordinate their efforts was uncomfortably similar to herding cats? You need !TheHat! !TheHat is an open source interactive workflow guidance system - it helps you coordinate your team's efforts. Take a look at a '''[wiki:sampleSession sample session]''' to get a sense of what it does.
+Ever felt that getting a bunch of people to coordinate their efforts was uncomfortably similar to herding cats? You need !TheHat! !TheHat is an open source interactive workflow guidance system - it helps you coordinate your team's efforts. Take a look at a [sample session](sampleSession) to get a sense of what it does.
 
 TheHat consists of a very easy to use workflow engine library plus a few "front ends" that allow you to use the engine in group communication contexts such as IRC channels and XMPP (Jabber) multi-user chat rooms. In operation, TheHat drives a conversation between workflow particpants and itself, prompting workflow activities.
 
