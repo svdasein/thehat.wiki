@@ -1,4 +1,6 @@
-The underlying workflow library has a very simple Ruby based API. If you're inclined to develop software, you'll find that it's almost trivially easy to make new frontends for this system. The following is a sketch of what it takes to write a frontend with an asynchronous clock for clock-owner processing:
+TheHat's workflow engine library has a very simple Ruby based API - it's almost trivially easy to make new frontends for TheHat.
+
+The following is a sketch of what it takes to write a frontend with an asynchronous clock for clock-owner processing:
 
 ```ruby
 workflow = Workflow.new('/path/to/config.yaml')
@@ -32,4 +34,4 @@ So - here's the API:
 
 If you're going to do a clock thread, use a mutex.
 
-I've had one notion rattling around that might make implementing a multi-protocol bot a bit easier - some kind of engine driven callback mechanism for the clock and main threads. Still thinking about it. If you have some ideas, feel free to share.
+Note to self:  a multi-protocol bot would be a bit easier with some kind of engine driven callback mechanism for the clock and main threads.
