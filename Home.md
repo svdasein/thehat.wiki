@@ -14,7 +14,7 @@ TheHat is easily configured to allow you to watch your workflow progress, via a 
 
 TheHat workflows are defined in a YAML style file such as:
 
-`
+```
 - step: adjusttoasting
   description: Adjust toaster to desired toasting level
   owner: 
@@ -29,7 +29,7 @@ TheHat workflows are defined in a YAML style file such as:
   gates:
   - gettoaster
 
-`
+```
 
 
 TheHat has modular source control interface modules that enable you to store your workflows in your source control system.
