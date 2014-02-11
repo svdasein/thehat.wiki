@@ -62,7 +62,7 @@ wfengine: {
 ## Version Control
 -  If you want to use a version control system with your workflow definitions, include a vcs item in the wfengine section like this:
 
-```  
+```yaml
 vcs: {  
 class: 'VCSClassName', [ other parameters specific to the class specified ]
 
@@ -72,7 +72,7 @@ class: 'VCSClassName', [ other parameters specific to the class specified ]
 
 - Currently, only the "Subversion" type is supported:
 
-```  
+```yaml
 vcs: {  
 class: 'Subversion', root: '<file:///home/someuser/svn>'
 

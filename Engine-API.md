@@ -1,6 +1,6 @@
 The underlying workflow library has a very simple Ruby based API. If you're inclined to develop software, you'll find that it's almost trivially easy to make new frontends for this system. The following is a sketch of what it takes to write a frontend with an asynchronous clock for clock-owner processing:
 
-```
+```ruby
 workflow = Workflow.new('/path/to/config.yaml')
 mutex = Mutex.new
 connection = WhateverYou'reConnectingTo.new
