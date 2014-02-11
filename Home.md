@@ -28,7 +28,6 @@ TheHat workflows are defined in a YAML style file such as:
   - hardware
   gates:
   - gettoaster
-
 ```
 
 
