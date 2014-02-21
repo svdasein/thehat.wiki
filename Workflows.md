@@ -78,7 +78,7 @@ Bot clock owners have a special form:
 clock-<type>:<monthnum>/<datenum>/<yearnum>@<hours24>:<minutes>:<seconds>
 ```
 
-for example: ```owner=clock-alarm:<10/01/2007@10>:00:00```
+for example: ```owner=clock-alarm:10/01/2007@10:00:00```
 
 There are four types of clock owners. each has it's own special behavior:
 
