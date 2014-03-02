@@ -1,6 +1,6 @@
 ### TheHat: a  workflow synchronization application
 
-TheHat is a set of tools that can help you get past the uneasy feeling that getting a bunch of people to successfully complete a complex endeavor is uncomfortably similar to herding cats.  TheHat is an open source interactive workflow synchronization application - it helps you coordinate your team's efforts. Take a look at a [sample session](Sample-Session) to get a sense of what it does.
+TheHat is an open source interactive workflow synchronization application - it helps you coordinate your team's efforts, like MOPs and release cycles. Take a look at a [sample session](Sample-Session) to get a sense of what it does.
 
 TheHat consists of
 
