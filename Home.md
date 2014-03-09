@@ -1,5 +1,3 @@
-### TheHat: a  workflow task coordination system
-
 TheHat
 ======
 
