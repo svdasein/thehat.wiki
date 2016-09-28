@@ -3,7 +3,7 @@
 Here's the procedure for now:
 
 ### Prerequisites:
- - ruby 1.9
+ - ruby 1.9 or greater
  - gem
   - xmpp3r
   - cinch
