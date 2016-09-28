@@ -7,7 +7,7 @@ deployment procedures, and pretty much anything where you have
 to make a bunch of things happen in a particular order.  
 
 TheHat aims at a very precise niche in the "workflow" world - precise enough
-that it "workflow" applies only in the most generic sense of the word: Its
+that "workflow" applies only in the most generic sense of the word: Its
 goal is primarily to drive a predefined directed graph of tasks 
 through to completion by tracking and prompting work by teams of
 people and/or automated systems in near real time.
